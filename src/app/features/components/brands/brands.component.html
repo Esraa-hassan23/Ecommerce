@@ -1,0 +1,21 @@
+
+<div class="container mx-auto">
+    <div class=" products border border-white grid gap-3 sm:grid-cols-4 my-10 ">
+
+    @if(brandsData!=undefined){
+      @for(item of brandsData;track item._id){
+        <div class="product  cursor-pointer ">
+
+         
+            <div class=""><img [src]="item.image" [alt]="item.slug" class="size-full object-center object-cover"></div>
+            <div class=" bg-white p-4"><h2 class=" font-extrabold text-3xl text-center">{{item.name}} </h2></div>
+           
+        
+                </div>
+               
+            
+    }
+    }
+   
+</div>
+</div>

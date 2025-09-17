@@ -1,0 +1,30 @@
+<div class="container grid grid-cols-3 w-[75%] mx-auto mt-20">
+    
+    @if(specificproductData != undefined){
+
+        <div class="image w-[300px]"> <owl-carousel-o [options]="specificProductoption">
+            <ng-template carouselSlide><img [src]="specificproductData.images[0]" alt=""></ng-template>  
+            <ng-template carouselSlide><img [src]="specificproductData.images[1]" alt=""></ng-template>  
+            <ng-template carouselSlide><img [src]="specificproductData.images[2]" alt=""></ng-template>  
+            <ng-template carouselSlide><img [src]="specificproductData.images[3]" alt=""></ng-template>  
+          </owl-carousel-o></div>
+        
+        
+        <div class="product-details col-span-2 mt-[10%]">
+            <h2>{{specificproductData.title}}</h2>
+            <p class="mt-2 text-gray-400">{{specificproductData.description}}</p>
+            <h3 class="mt-5">{{specificproductData.category.name}}</h3>
+        
+        <div class="price-details flex justify-between">
+            <h3>{{specificproductData.price}} EGP  </h3>
+            <div class="price-rate "> 
+         <i class="fa-solid fa-star text-[--rating-color] inline-block"></i>
+                <p class="inline-block ">{{specificproductData.ratingsAverage}}</p>
+        </div>
+            </div>
+            <button (click)="addToCart()" class="btn btn-main w-full mx-auto block mt-5">Add To Cart</button>
+        </div>
+    }
+
+
+</div>

@@ -1,0 +1,95 @@
+<section class="container w-[90%] mx-auto rounded-lg bg-slate-100 my-10 p-10  relative">
+    <h1 class=" font-black text-lime-500 text-3xl mb-10 border-b-2 border-lime-500">Register</h1>
+    @if(msgError){<span class="bg-red-600 text-stone-400 font-black absolute top-5 right-5">{{msgError}}!!</span>}
+
+    <form [formGroup]="signupForm" (ngSubmit)="signup()">
+        <label for="Name" class="block my-2 text-sm  text-gray-900 font-black ">Name :</label>
+        <input type="text" id="Name" class="my-input" formControlName="name" [class]="{
+            'myvalid': !signupForm.get('name')?.errors &&(signupForm.get('name')?.touched||signupForm.get('name')?.dirty),
+            'myinvalid':signupForm.get('name')?.errors &&(signupForm.get('name')?.touched||signupForm.get('name')?.dirty),
+        }">
+
+        @if(signupForm.get('name')?.errors && signupForm.get('name')?.touched) {
+        <div class="flex p-4 my-4 text-sm text-red-800 rounded-lg bg-red-50 " [class]="" role="alert">
+
+            <div>
+                <ul class="mt-1.5 list-disc list-inside">
+                    @if(signupForm.get('name')?.getError('required')){<li>input is required</li>}
+                    @if(signupForm.get('name')?.getError('minlength')){<li>Not less than 3 characters </li>}
+                    @if(signupForm.get('name')?.getError('maxlength')){<li>/Not exceeds 15 characters</li>}
+                </ul>
+            </div>
+        </div> }
+
+
+        <label for="Email" class="block my-2 text-sm  text-gray-900 font-black">Email :</label>
+        <input type="email" id="Email" class="my-input" formControlName="email" [class]="{
+            'myvalid': !signupForm.get('email')?.errors &&(signupForm.get('email')?.touched||signupForm.get('email')?.dirty),
+            'myinvalid':signupForm.get('email')?.errors &&(signupForm.get('email')?.touched||signupForm.get('email')?.dirty),
+        }">
+        @if(signupForm.get('email')?.errors && signupForm.get('email')?.touched) {
+        <div class="flex p-4 my-4 text-sm text-red-800 rounded-lg bg-red-50 " [class]="" role="alert">
+           
+            <div>
+                <ul class="mt-1.5 list-disc list-inside">
+                    @if(signupForm.get('email')?.getError('required')){<li>input is required</li>}
+                    @if(signupForm.get('email')?.getError('email')){<li> the Email is not accurate</li>}
+                </ul>
+            </div>
+        </div> }
+
+        <label for="Password" class="block my-2 text-sm  text-gray-900 font-black">Password :</label>
+        <input type="password" id="Password" class="my-input" formControlName="password" [class]="{
+            'myvalid': !signupForm.get('password')?.errors &&(signupForm.get('password')?.touched||signupForm.get('password')?.dirty),
+            'myinvalid':signupForm.get('password')?.errors &&(signupForm.get('password')?.touched||signupForm.get('password')?.dirty),
+        }">
+        @if(signupForm.get('password')?.errors && signupForm.get('password')?.touched) {
+        <div class="flex p-4 my-4 text-sm text-red-800 rounded-lg bg-red-50 " [class]="" role="alert">
+
+            <div>
+                <ul class="mt-1.5 list-disc list-inside">
+                    @if(signupForm.get('password')?.getError('required')){<li>input is required</li>}
+                    @if(signupForm.get('password')?.getError('pattern')){<li>The Password pattern must start with atleast 6 chars or more followed by atleast 3 numbers or more</li>}
+                </ul>
+            </div>
+        </div> }
+
+        <label for="rePassword" class="block my-2 text-sm  text-gray-900 font-black">rePassword :</label>
+        <input type="password" id="rePassword" class="my-input" formControlName="rePassword" [class]="{
+            'myvalid': !signupForm.get('rePassword')?.errors &&(signupForm.get('rePassword')?.touched||signupForm.get('rePassword')?.dirty),
+            'myinvalid':signupForm.get('rePassword')?.errors &&(signupForm.get('rePassword')?.touched||signupForm.get('rePassword')?.dirty),
+        }">
+        @if(signupForm.errors && signupForm.get('rePassword')?.touched) {
+        <div class="flex p-4 my-4 text-sm text-red-800 rounded-lg bg-red-50 " [class]="" role="alert">
+          
+                <ul class="mt-1.5 list-disc list-inside">
+                    @if(signupForm.get('rePassword')?.getError('required')){<li>input is required</li>}
+                    @if(signupForm.get('rePassword')?.getError('pattern')){<li>The Password pattern is not right</li>}
+                    @if(signupForm.getError('misMatch')){<li>Password is not matched!!!</li>}
+                </ul>
+
+        </div> }
+
+        <label for="Phone" class="block my-2 text-sm  text-gray-900 font-black">Phone :</label>
+        <input type="tel" id="Phone" class="my-input" formControlName="phone" [class]="{
+            'myvalid': !signupForm.get('phone')?.errors &&(signupForm.get('phone')?.touched||signupForm.get('phone')?.dirty),
+            'myinvalid':signupForm.get('phone')?.errors &&(signupForm.get('phone')?.touched||signupForm.get('phone')?.dirty),
+        }">
+        @if(signupForm.get('phone')?.errors && signupForm.get('phone')?.touched) {
+        <div class="flex p-4 my-4 text-sm text-red-800 rounded-lg bg-red-50 " [class]="" role="alert">
+            <div>
+                <ul class="mt-1.5 list-disc list-inside">
+                    @if(signupForm.get('phone')?.getError('required')){<li>input is required</li>}
+                    @if(signupForm.get('phone')?.getError('pattern')){<li>The Phone pattern is not right</li>}
+                </ul>
+            </div>
+        </div> }
+
+        <button [disabled]="signupForm.invalid"
+            class=" disabled:bg-slate-200 disabled:cursor-no-drop bg-lime-500 rounded-lg w-full mt-10 h-12 hover:bg-lime-600 transition-all duration-500   ">
+            @if(!spin){SignUp <span class="mx-2"><i class="fa-solid fa-user-plus"></i></span>}
+            @if(spin){<span><i class="fa-solid fa-spinner fa-spin"></i></span>}
+        </button>
+    </form>
+
+</section>

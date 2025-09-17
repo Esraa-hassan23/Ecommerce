@@ -1,0 +1,30 @@
+
+    <section class="w-[90%] mx-auto bg-slate-200 rounded-md py-5 my-5 ">
+        <div class="font-black text-green-700 py-2 text-center bg-green-50">
+            <h1 class="border-b-2 w-[10%] mx-auto" >My Wish List</h1>
+        </div>
+        <div class="container flex flex-wrap justify-between items-center  mx-auto my-5 border-b-2 border-slate-400 font-black">
+        @for(product of wishlistData ;track product._id){
+            
+            
+                <div class="w-full sm:w-1/5 p-5">
+                    <div><img [src]="product.imageCover" alt="" class="object-contain"></div>
+                </div>
+                
+                <div class=" w-full sm:w-1/2 p-5">
+                    <div>
+                        <h2 class="py-3">{{product.imageCover}}</h2>
+                        <p class="py-3">Price: {{product.price}}</p>
+                        <p (click)="removeFromWishList(product._id)" class="py-3 cursor-pointer text-red-600">Remove <span><i class="fa-solid fa-trash-can text-red-600"></i></span></p>
+                    </div>
+                </div>
+                
+        <button (click)="addToCart(product._id)" class=" btn-main  sm:w-1/6 m-6">Add to cart</button>
+        } 
+           </div>
+
+        </section>
+        
+        
+        
+        

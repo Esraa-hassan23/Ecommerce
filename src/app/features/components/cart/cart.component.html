@@ -1,0 +1,57 @@
+@if(cartData){
+<section class="w-[90%] mx-auto bg-slate-200 rounded-md py-5 my-5 ">
+    <div class="font-black text-green-700 py-2 text-center bg-green-50">
+        <h1 class="border-b-2 w-[10%] mx-auto">Cart</h1>
+        <h3 class="border-b-2 w-[50%] mx-auto"> Total Cart Price : @if(cartData.totalCartPrice>0){
+            {{cartData.totalCartPrice|currency :"GBP"}} }
+            @else{ {{0|currency : "GBP" }} }</h3>
+    </div>
+    <div class=" flex justify-end">
+        @if(cartData.products.length > 0){<h3 (click)="clearCart()"
+            class="text-red-900 font-serif font-black bg-red-300 text-lg text-center cursor-pointer mt-5 p-4 ">Clear
+            Cart</h3>
+        }
+    </div>
+    @for(product of cartData.products;track product.product){
+    <div
+        class="container flex flex-wrap justify-between items-center  mx-auto my-5 border-b-2 border-slate-400 font-black">
+
+        <div class="cartimg w-full sm:w-1/5">
+            <div><img [src]="product.product.imageCover" alt="" class="object-contain"></div>
+        </div>
+
+        <div class="cartDetails w-full sm:w-1/2">
+            <div>
+                <h2 class="py-3">{{product.product.title}}</h2>
+                <p class="py-3">Price: {{product.price|currency :"GBP"}}</p>
+                <p (click)="removeFromCart(product.product._id)" class="py-3 cursor-pointer">Remove <span><i
+                            class="fa-solid fa-trash-can"></i></span></p>
+            </div>
+        </div>
+
+        <div class="cartCount w-full sm:w-1/6 ">
+            <div class="flex flex-wrap items-center">
+                <i (click)="updateCartCount(product.product._id,product.count+1)"
+                    class="fa-solid fa-circle-plus cursor-pointer"></i>
+                <p class="mx-3">{{product.count}}</p>
+                @if(product.count > 1){
+                <i (click)="updateCartCount(product.product._id,product.count-1)"
+                    class="fa-solid fa-circle-minus cursor-pointer"></i>
+                }
+            </div>
+
+
+
+        </div>
+    </div>
+    }
+    @if(cartData.products.length>0){
+    <button [routerLink]="['/checkout',cartData._id]" class="btn-main w-3/4 mx-auto block">Check Out</button>
+
+    }
+</section>
+
+
+
+
+}

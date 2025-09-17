@@ -1,0 +1,48 @@
+<section class="container w-[90%] mx-auto rounded-lg bg-slate-100 my-10 p-10 relative">
+    <h1 class=" font-black text-lime-500 text-3xl mb-10 border-b-2 border-lime-500">Login</h1>
+    @if(msgError){<span class="bg-red-600 text-stone-400 font-black absolute top-5 right-5">{{msgError}}!!</span>}
+    <form [formGroup]="loginForm" (ngSubmit)="login()">
+    
+    
+    <label for="Email" class="block my-2 text-sm  text-gray-900 font-black">Email :</label>
+    <input type="email" id="Email" class="my-input" formControlName="email" [class]="{
+      'myvalid': !loginForm.get('email')?.errors &&(loginForm.get('email')?.touched||loginForm.get('email')?.dirty),
+      'myinvalid':loginForm.get('email')?.errors &&(loginForm.get('email')?.touched||loginForm.get('email')?.dirty),
+  }"
+    >
+    @if(loginForm.get('email')?.errors && loginForm.get('email')?.touched) {
+      <div class="flex p-4 my-4 text-sm text-red-800 rounded-lg bg-red-50 " [class]="" role="alert">
+         
+          <div>
+              <ul class="mt-1.5 list-disc list-inside">
+                  @if(loginForm.get('email')?.getError('required')){<li>input is required</li>}
+                  @if(loginForm.get('email')?.getError('email')){<li> the Email is not accurate</li>}
+              </ul>
+          </div>
+      </div> }
+    
+    <label for="Password" class="block my-2 text-sm  text-gray-900 font-black">Password :</label>
+    <input type="password" id="Password" class="my-input"formControlName="password" [class]="{
+      'myvalid': !loginForm.get('password')?.errors &&(loginForm.get('password')?.touched||loginForm.get('password')?.dirty),
+      'myinvalid':loginForm.get('password')?.errors &&(loginForm.get('password')?.touched||loginForm.get('password')?.dirty),
+  }"
+    >
+    @if(loginForm.get('password')?.errors && loginForm.get('password')?.touched) {
+      <div class="flex p-4 my-4 text-sm text-red-800 rounded-lg bg-red-50 " [class]="" role="alert">
+        
+          <div>
+              <ul class="mt-1.5 list-disc list-inside">
+                  @if(loginForm.get('password')?.getError('required')){<li>input is required</li>}
+                  @if(loginForm.get('password')?.getError('pattern')){<li>The Password pattern is not right</li>}
+              </ul>
+          </div>
+      </div> }
+    
+     <button [disabled]="loginForm.invalid" (click)="login()" class=" disabled:bg-slate-200 disabled:cursor-no-drop bg-lime-500 rounded-lg w-full mt-10 h-12 hover:bg-lime-600 transition-all duration-500 ">
+       @if(!spin){Login <span class="mx-2"><i class="fa-solid fa-right-to-bracket"></i></span>} 
+        @if(spin){<span><i class="fa-solid fa-spinner fa-spin"></i></span>} 
+     </button>
+    </form>
+    <h3 class="font-black mt-10 ms-10 border-b-2 border-t-2 w-60 text-center cursor-pointer" (click)="forgetMypass()">Forget Your Password?</h3>
+    
+    </section>

@@ -1,0 +1,63 @@
+<section>
+
+   <input [(ngModel)]="searchValue" type="text" placeholder="search by name" class="p-5 mx-auto block w-1/2 border-emerald-700 border-b-4">
+   
+
+  <div class="container w-[95%] mx-auto ">
+
+    <div class="title text-[--main-color] text-center border-y-4 my-5 font-black font text-2xl"> products </div>  
+
+  
+<div class=" products grid  gap-3 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 my-10 ">
+
+         
+         
+
+    @if(productsData!=undefined){
+      @for(product of productsData | search : searchValue ;track product._id){
+        <div class="product p-3 cursor-pointer">
+
+
+          <div [routerLink]="['/productsdetails',product._id]">
+            <div class="img"><img [src]="product.imageCover" [alt]="product.title"></div>
+            <h2 class="text-[--main-color]">{{product.category.name}} </h2>
+            <h2 class="font-black">{{product.title.split(' ').slice(0,3).join(' ')}}</h2>
+            <div class="flex justify-between">
+                <h2>{{product.price}}</h2>
+                <div class="flex justify-between w-[25%] ">
+                    <i class="fa-solid fa-star text-[--rating-color]"></i>
+                    <h2>{{product.ratingsAverage}}</h2>
+                </div>
+                
+            </div> 
+          </div>
+            <div class="flex justify-between items-center">  <button (click)="addToCart(product._id)"  class="btn-main w-3/4 mx-auto block"> Add to Cart</button>
+                 @if(wishlistId!=undefined){
+            @if(wishlistId.includes(product._id)){
+            <i
+            class="fa-solid fa-heart text-red-500 text-center text-xl block"
+            (click)="removeFromWishList(product._id)"></i>
+            
+           }@else {
+             <i class="fa-regular fa-heart text-red-500  text-center text-xl block"
+            (click)="addToWishlist(product._id)"></i>
+           }
+          }
+            
+            
+            </div>
+                </div>
+               
+            
+    }
+    }
+   
+</div>
+
+</div>
+
+
+
+
+
+</section>

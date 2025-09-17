@@ -1,0 +1,140 @@
+<!-- static category slider -->
+
+<!-- !!!!!!!!!!!with flex system -->
+<section>
+
+  <!-- <div class="container w-[95%]  mx-auto my-10">
+<div class="staticslider flex">
+<div class="slider w-full md:w-1/2 lg:w-3/4">
+
+  <owl-carousel-o [options]="categoryStaticSlider">
+    <ng-template carouselSlide ><img src="./images/images/img1.avif" alt="image1"class='h-80' ></ng-template>class='h-80' 
+    <ng-template carouselSlide ><img src="./images/images/img2.avif" alt="image2" class='h-80'></ng-template>  
+    <ng-template carouselSlide ><img src="./images/images/img3.avif" alt="image3" class='h-80'></ng-template>  
+    <ng-template carouselSlide ><img src="./images/images/img2.avif" alt="image2" class='h-80'></ng-template>  
+    <ng-template carouselSlide ><img src="./images/images/img3.avif" alt="image3" class='h-80'></ng-template>  
+  </owl-carousel-o>
+</div>
+
+<div class="images w-full md:w-1/2 lg:w-1/4">
+  <img src="./images/images/blog-img-1.jpeg" alt="image1"class="h-40">
+  <img src="./images/images/blog-img-2.jpeg" alt="image2"class="h-40">
+</div>
+
+</div>
+</div> -->
+
+  <!-- !!!!!!!!!!!!!!!!with grid system -->
+  <div class="container w-[95%]  mx-auto my-10">
+    <div class="staticslider grid grid-cols-3">
+      <div class="slider col-span-2">
+
+        <owl-carousel-o [options]="categoryStaticSlider">
+          <ng-template carouselSlide><img src="./images/img1.avif" alt="image1" class='h-80'></ng-template>
+          <ng-template carouselSlide><img src="./images/img2.avif" alt="image2" class='h-80'></ng-template>
+          <ng-template carouselSlide><img src="./images/img3.avif" alt="image3" class='h-80'></ng-template>
+          <ng-template carouselSlide><img src="./images/img4.avif" alt="image2" class='h-80'></ng-template>
+          <ng-template carouselSlide><img src="./images/img5.avif" alt="image3" class='h-80'></ng-template>
+        </owl-carousel-o>
+      </div>
+
+      <div class="images ">
+        <img src="./images/img6.avif" alt="image1" class="h-40 w-full">
+        <img src="./images/img7.avif" alt="image2" class="h-40 w-full">
+      </div>
+
+    </div>
+  </div>
+
+
+</section>
+
+
+
+<!-- --------------------------------------------------------------------------------------------------------------- -->
+<!-- dynamic category slider -->
+<section>
+
+  <div class="container w-[95%]  mx-auto products my-10">
+
+    <div class="title text-[--main-color] text-center border-y-4 my-5 font-black font text-2xl"> Categories </div>
+    <owl-carousel-o [options]="categorySliderOptions">
+
+      @if(categoryData != undefined){
+      @for(category of categoryData ; track category._id){
+
+      <ng-template carouselSlide>
+        <img [src]="category.image" [alt]="category.name" class="h-[300px]">
+      </ng-template>
+      }
+
+      }
+    </owl-carousel-o>
+
+
+  </div>
+</section>
+
+
+<!-- ------------------------------------------------------------------------------------------------ -->
+<!-- products sections -->
+<section>
+
+  <input [(ngModel)]="searchValue" type="text" placeholder="search by name"
+    class="p-5 mx-auto block w-1/2 border-emerald-700 border-b-4">
+
+  <div class="container w-[95%] mx-auto ">
+
+    <div class="title text-[--main-color] text-center border-y-4 my-5 font-black font text-2xl"> products </div>
+
+
+    <div class=" products grid  gap-3 sm:grid-cols-2 md:grid-cols-4 lg:grid-cols-5 my-10 ">
+
+      @if(productsData!=undefined){
+      @for(product of productsData|search:searchValue ;track product._id){
+      <div class="product p-3 cursor-pointer">
+
+        <div [routerLink]="['/productsdetails',product._id]">
+
+          <div class="img"><img [src]="product.imageCover" [alt]="product.title"></div>
+          <h2 class="text-[--main-color]">{{product.category.name|uppercase}} </h2>
+          <h2 class="font-black">{{product.title.split(' ').slice(0,3).join(' ')}}</h2>
+          <div class="flex justify-between">
+            <h2>{{product.price}}</h2>
+            <div class="flex justify-between w-[25%] ">
+              <i class="fa-solid fa-star text-[--rating-color]"></i>
+              <h2>{{product.ratingsAverage}}</h2>
+            </div>
+
+          </div>
+        </div>
+        <div class="flex justify-between items-center">  <button (click)="addToCart(product._id)"  class="btn-main w-3/4 mx-auto block"> Add to Cart</button>
+                 @if(wishlistId!=undefined){
+            @if(wishlistId.includes(product._id)){
+            <i
+            class="fa-solid fa-heart text-red-500 text-center text-xl block"
+            (click)="removeFromWishList(product._id)"></i>
+            
+           }@else {
+             <i class="fa-regular fa-heart text-red-500  text-center text-xl block"
+            (click)="addToWishlist(product._id)"></i>
+           }
+          }
+            
+            
+            </div>
+      </div>
+
+
+      }
+      }
+
+    </div>
+
+  </div>
+
+
+
+
+
+</section>

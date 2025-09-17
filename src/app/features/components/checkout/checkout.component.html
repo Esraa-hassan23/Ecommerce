@@ -1,0 +1,60 @@
+
+<section class="container w-[90%] mx-auto rounded-lg bg-slate-100 my-10 p-10 relative">
+
+<form [formGroup]="detailsForm" (ngsubmit)="detailsSubmit()"  >
+    
+
+    <label for="details" class="block my-2 text-sm  text-gray-900 font-black">Details:</label>
+    <input type="text" id="details" class="my-input" formControlName="details" [class]="{
+            'myvalid': !detailsForm.get('details')?.errors &&(detailsForm.get('details')?.touched||detailsForm.get('details')?.dirty),
+            'myinvalid':detailsForm.get('details')?.errors &&(detailsForm.get('details')?.touched||detailsForm.get('details')?.dirty),
+        }">
+        @if(detailsForm.get('details')?.errors && detailsForm.get('details')?.touched) {
+        <div class="flex p-4 my-4 text-sm text-red-800 rounded-lg bg-red-50 " [class]="" role="alert">
+
+            <div>
+                <ul class="mt-1.5 list-disc list-inside">
+                    @if(detailsForm.get('details')?.getError('required')){<li>input is required</li>}
+                    @if(detailsForm.get('details')?.getError('minlength')){<li>Not less than 3 characters </li>}
+                </ul>
+            </div>
+        </div> }
+
+
+    <label for="Phone" class="block my-2 text-sm  text-gray-900 font-black">Phone :</label>
+        <input type="tel" id="Phone" class="my-input" formControlName="phone" [class]="{
+            'myvalid': !detailsForm.get('phone')?.errors &&(detailsForm.get('phone')?.touched||detailsForm.get('phone')?.dirty),
+            'myinvalid':detailsForm.get('phone')?.errors &&(detailsForm.get('phone')?.touched||detailsForm.get('phone')?.dirty),
+        }">
+        @if(detailsForm.get('phone')?.errors && detailsForm.get('phone')?.touched) {
+        <div class="flex p-4 my-4 text-sm text-red-800 rounded-lg bg-red-50 " [class]="" role="alert">
+            <div>
+                <ul class="mt-1.5 list-disc list-inside">
+                    @if(detailsForm.get('phone')?.getError('required')){<li>input is required</li>}
+                    @if(detailsForm.get('phone')?.getError('pattern')){<li>The Phone pattern is not right</li>}
+                </ul>
+            </div>
+        </div> }
+
+
+     <label for="city" class="block my-2 text-sm  text-gray-900 font-black">City:</label>
+    <input type="text" id="city" class="my-input" formControlName="city" [class]="{
+            'myvalid': !detailsForm.get('city')?.errors &&(detailsForm.get('city')?.touched||detailsForm.get('city')?.dirty),
+            'myinvalid':detailsForm.get('city')?.errors &&(detailsForm.get('city')?.touched||detailsForm.get('city')?.dirty),
+        }">
+
+        @if(detailsForm.get('city')?.errors && detailsForm.get('city')?.touched) {
+        <div class="flex p-4 my-4 text-sm text-red-800 rounded-lg bg-red-50 " [class]="" role="alert">
+
+            <div>
+                <ul class="mt-1.5 list-disc list-inside">
+                    @if(detailsForm.get('city')?.getError('required')){<li>input is required</li>}
+                    @if(detailsForm.get('city')?.getError('minlength')){<li>Not less than 3 characters </li>}
+                </ul>
+            </div>
+        </div> }
+
+    <button class="btn-main w-3/4 mx-auto block mt-10" (click)="detailsSubmit()"> Payment </button>
+
+</form>
+</section>
